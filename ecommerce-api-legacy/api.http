@@ -12,7 +12,7 @@ Content-Type: application/json
   "card": "4111222233334444"
 }
 
-### Checkout - pagamento recusado
+### Checkout - pagamento recusado (rollback: nenhum usuário/matrícula é criado)
 POST {{baseUrl}}/api/checkout
 Content-Type: application/json
 
@@ -24,8 +24,34 @@ Content-Type: application/json
   "card": "5111222233334444"
 }
 
+### Checkout - payload inválido (400 Bad Request)
+POST {{baseUrl}}/api/checkout
+Content-Type: application/json
+
+{
+  "usr": "Sem senha",
+  "eml": "sem-senha@teste.com",
+  "c_id": 2,
+  "card": "4111222233334444"
+}
+
+### Checkout - curso inexistente (404)
+POST {{baseUrl}}/api/checkout
+Content-Type: application/json
+
+{
+  "usr": "Alguém",
+  "eml": "alguem@teste.com",
+  "pwd": "senha123",
+  "c_id": 99,
+  "card": "4111222233334444"
+}
+
 ### Relatório financeiro administrativo
 GET {{baseUrl}}/api/admin/financial-report
 
-### Deletar usuário
+### Deletar usuário (cascata em matrículas e pagamentos)
 DELETE {{baseUrl}}/api/users/1
+
+### Deletar usuário inexistente (404)
+DELETE {{baseUrl}}/api/users/999
